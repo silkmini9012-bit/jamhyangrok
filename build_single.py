@@ -9,6 +9,11 @@ js = []
 for f in ['js/sfx.js', 'js/data.js', 'js/game.js']:
     js.append(open(os.path.join(ROOT, f), encoding='utf-8').read())
 
+import base64
+img = os.path.join(ROOT, 'assets/title.jpg')
+if os.path.exists(img):
+    b64 = base64.b64encode(open(img, 'rb').read()).decode()
+    css = css.replace("url(assets/title.jpg)", "url(data:image/jpeg;base64," + b64 + ")")
 html = html.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '\n</style>')
 block = '<script>\n' + '\n</script>\n<script>\n'.join(js) + '\n</script>'
 html = re.sub(r'<script src="js/sfx.js"></script>\s*<script src="js/data.js"></script>\s*<script src="js/game.js"></script>', block, html)

@@ -155,3 +155,39 @@ h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em;font-weight:800}
   color:#ffd0d8;font-size:11px;line-height:1.5;padding:8px 10px;border-radius:8px;
   white-space:pre-wrap;word-break:break-word;
 }
+
+/* ── title screen with key art ── */
+#scr-title{
+  padding:0;justify-content:space-between;overflow:hidden;background:#05070d;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+#scr-title::before{
+  content:'';position:absolute;inset:0;
+  background:url(assets/title.jpg) center 30%/cover no-repeat;
+  opacity:.92;
+}
+#scr-title::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,
+    rgba(3,5,10,.92) 0%,
+    rgba(3,5,10,.55) 22%,
+    rgba(3,5,10,.25) 40%,
+    rgba(3,5,10,.72) 66%,
+    rgba(3,5,10,.96) 88%,
+    #04060c 100%);
+}
+.title-top{position:relative;z-index:2;width:100%;padding-top:calc(env(safe-area-inset-top) + 8vh);text-align:center}
+.title-bottom{position:relative;z-index:2;width:100%;padding:0 20px calc(env(safe-area-inset-bottom) + 16px);text-align:center}
+#scr-title h1{font-size:clamp(40px,13vw,60px)}
+#scr-title .tagline{margin:0 0 18px;font-size:13px;line-height:1.9}
+#scr-title .howto{margin-top:16px;gap:12px}
+#scr-title .howto-col{padding:9px 10px;background:rgba(8,10,18,.55)}
+#scr-title .howto p{font-size:10.5px;line-height:1.75}
+#scr-title .tiny{margin-top:12px}
+#scr-title .best{margin-top:10px}
+
+@media (max-height:720px){
+  #scr-title .howto{display:none}
+  #scr-title .tagline{margin-bottom:12px;font-size:12px}
+  .title-top{padding-top:calc(env(safe-area-inset-top) + 4vh)}
+}
