@@ -1,0 +1,4 @@
+node_modules
+.pw-browsers
+*.zip
+test/*.json

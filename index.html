@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070a12">
+<meta name="description" content="잔향을 삼키는 사냥꾼 — 오리지널 액션 RPG. 쓰러뜨린 적의 마지막 행동을 흡수해 매 판 다른 전투 형태로 진화한다.">
+<title>잔향록</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="게임 화면"></canvas>
+
+  <!-- 상단 브랜드 / 일시정지 -->
+  <div id="topbar">
+    <div id="brand">잔향록<span>잔향을 삼키는 자</span></div>
+    <button id="btnSnd" class="ghost" aria-label="소리">♪</button>
+    <button id="btnPause" class="ghost" aria-label="일시정지">❚❚</button>
+  </div>
+
+  <!-- 타이틀 -->
+  <section id="scr-title" class="screen show">
+    <div class="title-wrap">
+      <div class="kicker">ORIGINAL ACTION RPG</div>
+      <h1>잔향록</h1>
+      <div class="subtitle">잔향을 삼키는 자</div>
+      <p class="tagline">
+        죽은 자는 <b>잔흔</b>을 남긴다.<br>
+        잔흔은 힘이 된다.<br>
+        너는 잔향을 삼키는 자다.
+      </p>
+      <button id="btnStart" class="primary">사냥 시작</button>
+      <div id="bestLine" class="best"></div>
+      <div class="howto">
+        <div class="howto-col">
+          <h3>이렇게 한다</h3>
+          <p>1. 화면을 드래그해 이동한다.<br>
+          2. 가까운 적은 자동으로 공격한다.<br>
+          3. 회피로 적의 공격을 흘려라.<br>
+          4. 잔향을 모아 포식하라.<br>
+          5. 공명폭주로 전장을 지배하라.</p>
+        </div>
+        <div class="howto-col">
+          <h3>PC</h3>
+          <p><b>WASD</b> 이동 · <b>마우스</b> 조준<br>
+          <b>Space</b> 회피 · <b>E</b> 포식<br>
+          <b>Q / R</b> 스킬<br>
+          <b>Esc</b> 일시정지</p>
+        </div>
+      </div>
+      <p class="tiny">모든 것이 오리지널: 세계관·용어·메커니즘·사운드까지 이 게임만의 것.</p>
+    </div>
+  </section>
+
+  <!-- 카드 선택(보상/레벨업/전직/스테이지) -->
+  <section id="scr-card" class="screen">
+    <div class="card-head">
+      <div id="cardKicker" class="kicker"></div>
+      <h2 id="cardTitle"></h2>
+      <p id="cardSub"></p>
+    </div>
+    <div id="cardList" class="cards"></div>
+    <p class="tiny" id="cardHint">하나를 고르면 다음으로 넘어간다.</p>
+  </section>
+
+  <!-- 일시정지 -->
+  <section id="scr-pause" class="screen">
+    <h2>숨 고르기</h2>
+    <p class="muted">잔향이 잦아들 때까지.</p>
+    <button id="btnResume" class="primary">계속하기</button>
+    <button id="btnQuit" class="ghost wide">포기하고 돌아가기</button>
+  </section>
+
+  <!-- 결과 -->
+  <section id="scr-over" class="screen">
+    <div class="kicker" id="overKicker"></div>
+    <h2 id="overTitle">잔향이 끊겼다</h2>
+    <p id="overSub" class="muted"></p>
+    <div id="overStats" class="stats"></div>
+    <button id="btnRetry" class="primary">다시 사냥</button>
+    <button id="btnHome" class="ghost wide">처음으로</button>
+  </section>
+</div>
+
+<div id="err" hidden></div>
+<script>
+window.addEventListener('error', function(e){
+  var d = document.getElementById('err');
+  if (!d) return;
+  d.hidden = false;
+  d.textContent = '게임 오류: ' + (e.message || e.error || 'unknown') + (e.lineno ? (' (line ' + e.lineno + ')') : '');
+});
+</script>
+<script src="js/sfx.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
