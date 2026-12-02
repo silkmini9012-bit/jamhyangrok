@@ -90,7 +90,7 @@ function hitButton(px,py){
 }
 canvas.addEventListener('pointerdown', function(e){
   if (window.SFX) window.SFX.unlock();
-  canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+  try { if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); } catch(err){}
   var x = e.clientX - canvas.getBoundingClientRect().left;
   var y = e.clientY - canvas.getBoundingClientRect().top;
   IN.mouse.x = x; IN.mouse.y = y; IN.mouse.last = performance.now();
