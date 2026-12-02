@@ -205,7 +205,7 @@ function startRun(){
 
 function startIntro(cb){
   var st = D.STAGES[G.stageIdx];
-  showBanner(st.name, st.en + ' · ' + st.gimmick, st.line, 2.6, cb);
+  showBanner(st.name, st.en + ' · ' + st.gimmick, st.line, 2.2, cb);
 }
 
 function buildStageDecor(){
@@ -1759,10 +1759,10 @@ function drawTelegraph(e){
       ctx.setLineDash([6,8]); ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.lineTo(ex,ey); ctx.stroke(); ctx.setLineDash([]);
     } else if (e.type.ai === 'bomber'){
       var tx = e.dir.x, ty = e.dir.y;
-      ctx.globalAlpha = 0.16 + 0.2*k;
-      ctx.fillStyle = '#ffd166';
+      ctx.globalAlpha = 0.14 + 0.22*k;
+      ctx.fillStyle = '#ff7a45';
       ctx.beginPath(); ctx.arc(tx,ty,e.type.blast,0,TAU); ctx.fill();
-      ctx.globalAlpha = 0.85; ctx.strokeStyle = '#fff1b8'; ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.9; ctx.strokeStyle = '#ffd9b0'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.arc(tx,ty,e.type.blast,0,TAU); ctx.stroke();
       ctx.beginPath(); ctx.arc(tx,ty,e.type.blast*k,0,TAU); ctx.stroke();
     } else if (e.type.ai === 'warden'){
