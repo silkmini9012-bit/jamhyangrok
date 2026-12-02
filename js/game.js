@@ -230,6 +230,7 @@ function startWave(i){
     var list = st.waves[i];
     var hpMul = 1 + G.stageIdx*0.34 + i*0.1;
     var atkMul = 1 + G.stageIdx*0.10 + i*0.05;
+    if (G.stageIdx === 0 && i === 0) atkMul *= 0.8;
     for (var k=0;k<list.length;k++){
       G.spawnQueue.push({ type:list[k], hpMul:hpMul, atkMul:atkMul, elite:(i===2 && k===0) });
     }

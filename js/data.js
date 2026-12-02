@@ -109,7 +109,7 @@
       tint:'#12312a', tint2:'#07161a', accent:'#4ade80',
       pool:['stalker','stalker','bombard'],
       waves:[
-        ['stalker','stalker','stalker','bombard','stalker','stalker'],
+        ['stalker','stalker','stalker','bombard','stalker'],
         ['stalker','stalker','bombard','regen','stalker','bombard','stalker','stalker'],
         ['stalker','bombard','regen','warden','stalker','bombard','stalker','regen','bombard','stalker']
       ],
